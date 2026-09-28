@@ -17,6 +17,7 @@ import {
 } from "../dtos/lawyer.dto";
 
 import {
+  toLawyerDirectoryContactDTO,
   toLawyerDirectoryDTO,
 } from "../dtos/lawyerDirectory.dto";
 
@@ -77,9 +78,12 @@ export class LawyerService {
     lawyerId:
       string,
   ): boolean {
-    return String(
-      recordId,
-    ) === lawyerId;
+    return (
+      String(
+        recordId,
+      ) ===
+      lawyerId
+    );
   }
 
 
@@ -182,7 +186,7 @@ export class LawyerService {
     );
   }
 
-
+ 
   public async listClientDirectory(
     options:
       LawyerDirectoryListOptions,
@@ -202,8 +206,6 @@ export class LawyerService {
           ) =>
             toLawyerDirectoryDTO(
               lawyer,
-
-              lawyer.user,
             ),
         ),
 
@@ -227,6 +229,7 @@ export class LawyerService {
   }
 
 
+ 
   public async getClientDirectoryLawyer(
     lawyerId:
       string,
@@ -254,6 +257,39 @@ export class LawyerService {
 
 
     return toLawyerDirectoryDTO(
+      lawyer,
+    );
+  }
+
+
+ 
+  public async getClientDirectoryLawyerContact(
+    lawyerId:
+      string,
+  ) {
+    const lawyer =
+      await this.repo
+        .findClientDirectoryById(
+          lawyerId,
+        );
+
+
+    if (
+      !lawyer
+    ) {
+      throw new HttpException(
+        404,
+
+        MESSAGES.noUserWithId[
+          LANGUAGE
+        ],
+
+        "CLIENT_DIRECTORY_LAWYER_NOT_FOUND",
+      );
+    }
+
+
+    return toLawyerDirectoryContactDTO(
       lawyer,
 
       lawyer.user,
@@ -313,9 +349,6 @@ export class LawyerService {
       > = {};
 
 
-    /*
-     * اطلاعات پایه
-     */
     if (
       input.specialization !==
       undefined
@@ -334,7 +367,6 @@ export class LawyerService {
     }
 
 
-    
     if (
       input.phone !==
       undefined
@@ -388,7 +420,6 @@ export class LawyerService {
     }
 
 
-    
     if (
       input.education !==
       undefined
@@ -430,8 +461,6 @@ export class LawyerService {
     }
 
 
-  
-    
     if (
       input.experience !==
       undefined
@@ -477,8 +506,6 @@ export class LawyerService {
     }
 
 
-   
-    
     if (
       input.skills !==
       undefined
@@ -514,8 +541,6 @@ export class LawyerService {
     }
 
 
-  
-    
     if (
       input.languages !==
       undefined
@@ -525,10 +550,6 @@ export class LawyerService {
     }
 
 
-    /*
-     * شماره پروانه همچنان unique است،
-     * چون هویت حرفه‌ای وکیل است.
-     */
     if (
       input.licenseNumber !==
       undefined
@@ -597,10 +618,6 @@ export class LawyerService {
       if (
         licenseChanged
       ) {
-        /*
-         * بررسی مجوز قبلی با تغییر شماره پروانه
-         * دیگر معتبر نیست.
-         */
         setFields.licenseVerifiedAt =
           null;
       }
@@ -633,8 +650,6 @@ export class LawyerService {
     }
 
 
- 
-    
     const updated =
       await this.repo
         .updateProfileById(

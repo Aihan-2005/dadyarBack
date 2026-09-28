@@ -64,6 +64,8 @@ export interface LawyerDirectoryExperienceDTO {
 }
 
 
+
+
 export interface LawyerDirectoryDTO {
   id:
     string;
@@ -78,12 +80,10 @@ export interface LawyerDirectoryDTO {
     string;
 
   phone:
-    | string
-    | null;
+    null;
 
   email:
-    | string
-    | null;
+    null;
 
   specialization:
     string;
@@ -95,8 +95,7 @@ export interface LawyerDirectoryDTO {
     number;
 
   website:
-    | string
-    | null;
+    null;
 
   address:
     string;
@@ -128,13 +127,33 @@ export interface LawyerDirectoryDTO {
 }
 
 
+
+
+export interface LawyerDirectoryContactDTO {
+  lawyerId:
+    string;
+
+  phone:
+    | string
+    | null;
+
+  email:
+    | string
+    | null;
+
+  website:
+    | string
+    | null;
+}
+
+
 function toISOString(
   value:
     unknown,
 ): string | null {
   if (
     value instanceof
-    Date
+      Date
   ) {
     return value.toISOString();
   }
@@ -142,7 +161,7 @@ function toISOString(
 
   if (
     typeof value ===
-    "string"
+      "string"
   ) {
     const date =
       new Date(
@@ -247,12 +266,11 @@ export function toClientLawyerPlacementDTO(
 }
 
 
+
+
 export function toLawyerDirectoryDTO(
   lawyer:
     LawyerRecord,
-
-  user:
-    UserRecord,
 ): LawyerDirectoryDTO {
   return {
     id:
@@ -267,16 +285,10 @@ export function toLawyerDirectoryDTO(
     fullName:
       `${lawyer.firstName} ${lawyer.lastName}`.trim(),
 
-    /*
-     * فقط شماره عمومی پروفایل.
-     * شماره login حساب هیچ‌وقت expose نمی‌شود.
-     */
     phone:
-      lawyer.contactPhone ??
       null,
 
     email:
-      user.email ??
       null,
 
     specialization:
@@ -292,7 +304,6 @@ export function toLawyerDirectoryDTO(
       0,
 
     website:
-      lawyer.website ??
       null,
 
     address:
@@ -355,3 +366,32 @@ export function toLawyerDirectoryDTO(
   };
 }
 
+
+
+export function toLawyerDirectoryContactDTO(
+  lawyer:
+    LawyerRecord,
+
+  user:
+    UserRecord,
+): LawyerDirectoryContactDTO {
+  return {
+    lawyerId:
+      lawyer._id.toString(),
+
+    phone:
+      lawyer.contactPhone
+        ?.trim() ||
+      null,
+
+    email:
+      user.email
+        ?.trim() ||
+      null,
+
+    website:
+      lawyer.website
+        ?.trim() ||
+      null,
+  };
+}

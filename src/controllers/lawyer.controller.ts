@@ -1,3 +1,4 @@
+
 import type {
   NextFunction,
   Request,
@@ -76,6 +77,7 @@ export class LawyerController {
   }
 
 
+  
   public listClientDirectory =
     async (
       req:
@@ -87,8 +89,8 @@ export class LawyerController {
       next:
         NextFunction,
     ): Promise<
-      | Response
-      | void
+      Response |
+      void
     > => {
       try {
         const query =
@@ -128,6 +130,8 @@ export class LawyerController {
     };
 
 
+  
+    
   public getClientDirectoryLawyer =
     async (
       req:
@@ -139,8 +143,8 @@ export class LawyerController {
       next:
         NextFunction,
     ): Promise<
-      | Response
-      | void
+      Response |
+      void
     > => {
       try {
         const {
@@ -179,6 +183,66 @@ export class LawyerController {
     };
 
 
+
+    
+  public getClientDirectoryLawyerContact =
+    async (
+      req:
+        Request,
+
+      res:
+        Response,
+
+      next:
+        NextFunction,
+    ): Promise<
+      Response |
+      void
+    > => {
+      try {
+        const {
+          id,
+        } =
+          LawyerDirectoryIdParamSchema.parse(
+            req.params,
+          );
+
+
+        const contact =
+          await this.lawyerService
+            .getClientDirectoryLawyerContact(
+              id,
+            );
+
+
+        res.setHeader(
+          "Cache-Control",
+
+          "private, no-store",
+        );
+
+
+        return res
+          .status(
+            200,
+          )
+          .json({
+            success:
+              true,
+
+            data:
+              contact,
+          });
+      } catch (
+        error
+      ) {
+        return next(
+          error,
+        );
+      }
+    };
+
+
   public me =
     async (
       req:
@@ -190,8 +254,8 @@ export class LawyerController {
       next:
         NextFunction,
     ): Promise<
-      | Response
-      | void
+      Response |
+      void
     > => {
       try {
         const lawyerId =
@@ -254,8 +318,8 @@ export class LawyerController {
       next:
         NextFunction,
     ): Promise<
-      | Response
-      | void
+      Response |
+      void
     > => {
       try {
         const lawyerId =
@@ -303,8 +367,8 @@ export class LawyerController {
       next:
         NextFunction,
     ): Promise<
-      | Response
-      | void
+      Response |
+      void
     > => {
       try {
         const lawyerId =
@@ -361,8 +425,8 @@ export class LawyerController {
       next:
         NextFunction,
     ): Promise<
-      | Response
-      | void
+      Response |
+      void
     > => {
       try {
         const lawyerId =
@@ -411,8 +475,8 @@ export class LawyerController {
       next:
         NextFunction,
     ): Promise<
-      | Response
-      | void
+      Response |
+      void
     > => {
       try {
         const lawyerId =
@@ -421,10 +485,6 @@ export class LawyerController {
           );
 
 
-        /*
-         * PATCH واقعی:
-         * فقط فیلدهای ارسال‌شده validate می‌شوند.
-         */
         const input =
           await LawyerProfilePatchSchema
             .parseAsync(
@@ -433,10 +493,6 @@ export class LawyerController {
             );
 
 
-        /*
-         * اگر پروفایل منتشر شده باشد، فقط بررسی می‌کنیم
-         * که PATCH فعلی باعث ناقص‌شدن اطلاعات پایه نشود.
-         */
         await this.selfDirectoryService
           .assertPublishedProfileCanBeUpdated(
             lawyerId,

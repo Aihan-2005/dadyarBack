@@ -48,25 +48,19 @@ class LawyerRoute
 
 
   private initializeRoutes(): void {
- 
-    
 
+    
     this.router.get(
       "/directory",
-
-      requireAuth,
-
-      requireRole(
-        "CLIENT",
-      ),
 
       this.lawyerController
         .listClientDirectory,
     );
 
 
+    
     this.router.get(
-      "/directory/:id",
+      "/directory/:id/contact",
 
       requireAuth,
 
@@ -75,11 +69,20 @@ class LawyerRoute
       ),
 
       this.lawyerController
+        .getClientDirectoryLawyerContact,
+    );
+
+
+    
+    this.router.get(
+      "/directory/:id",
+
+      this.lawyerController
         .getClientDirectoryLawyer,
     );
 
 
- 
+   
     
     this.router.use(
       requireAuth,
@@ -130,8 +133,6 @@ class LawyerRoute
       );
 
 
- 
-      
     this.router.patch(
       "/me",
 
@@ -143,3 +144,5 @@ class LawyerRoute
 
 
 export default LawyerRoute;
+
+

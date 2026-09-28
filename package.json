@@ -10,7 +10,8 @@
     "vercel-build": "tsc",
     "migrate:case-metadata": "npm run build && node dist/src/scripts/migrateCaseMetadata.js",
     "migrate:lawyer-auth": "npm run build && node dist/src/scripts/migrateLawyerAuth.js",
-    "migrate:lawyer-clients": "npm run build && node dist/src/scripts/migrateLawyerClients.js"
+    "migrate:lawyer-clients": "npm run build && node dist/src/scripts/migrateLawyerClients.js",
+    "migrate:legacy-lawyer-trials": "npm run build && node dist/src/scripts/backfillLegacyLawyerTrials.js"
   },
   "keywords": [],
   "author": "",
@@ -45,7 +46,6 @@
     "@types/bcrypt": "^6.0.0",
     "@types/compression": "^1.8.1",
     "@types/cookie-parser": "^1.4.10",
-    "@types/cors": "^2.8.19",
     "@types/express": "^5.0.6",
     "@types/hpp": "^0.2.7",
     "@types/jsonwebtoken": "^9.0.10",
